@@ -291,3 +291,40 @@ html body #page-header.full_page {
 [data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card:not(.ads-wrap) .recent-post-meta .article-meta-wrap {
   color: var(--ds-glass-muted) !important;
 }
+
+
+/* ================================================================
+   LESSON 54 — MOBILE BACKGROUND / no changes to desktop or glass cards
+
+   Desktop remains: original #web_bg image, cover + fixed attachment.
+   Mobile: the #web_bg *element* stays fixed to the viewport but the
+   background image uses scroll attachment for mobile browser support.
+   Default: CONTAIN = entire photo visible; any spare space is solid ink.
+   Use --ds-mobile-bg-fit: cover to fill screen (some cropping is inherent).
+   IMPORTANT: this cannot restore resolution missing in a 736px image.
+   ================================================================ */
+@media screen and (max-width: 768px) {
+  html body #web_bg {
+    /* Only two settings need tuning after installation. */
+    --ds-mobile-bg-fit: contain;
+    --ds-mobile-bg-position: center center;
+
+    /* #web_bg remains one stable viewport-sized element as page scrolls. */
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: auto !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+
+    /* Scroll refers to image attachment inside a fixed ELEMENT, so
+       mobile browsers do not scale against an unexpectedly large page. */
+    background-attachment: scroll !important;
+    background-size: var(--ds-mobile-bg-fit) !important;
+    background-position: var(--ds-mobile-bg-position) !important;
+    background-repeat: no-repeat !important;
+    background-color: #121d2b !important;
+  }
+}

@@ -1,20 +1,27 @@
-/* Lesson 53 | Blog 2 smooth direction-aware card reveal | Butterfly 4.3.1
+/* Lesson 54 | Blog 2 smooth direction-aware card reveal | Butterfly 4.3.1
    Replace source/ds-ui/ds-card-reveal.js from Lesson 52B.
    No animation CSS; no interaction with Butterfly's Swiper, Hover or fonts.
 */
 (function () {
   'use strict';
-  if (window.DSCardReveal && window.DSCardReveal.version === '53') return;
+  if (window.DSCardReveal && window.DSCardReveal.version === '54') return;
 
   // Adjust durations and distance here only; these are CSS px, not viewport units.
   var MOTION = {
     articleX: 30,        // Horizontal slide for ordinary article cards
     articleY: 5,         // Tiny lift for depth
     articleDuration: 450,
+    mobileArticleX: 16,  // Shorter side entrance on narrow screens
+    mobileArticleY: 3,
+    mobileArticleDuration: 380,
     sidebarY: 12,
     sidebarDuration: 400,
+    mobileSidebarY: 8,
+    mobileSidebarDuration: 350,
     otherY: 10,
     otherDuration: 420,
+    mobileOtherY: 7,
+    mobileOtherDuration: 380,
     stagger: 16,         // Very small delay for simultaneously visible cards
     maxStagger: 32,
     rootMargin: '0px 0px 12% 0px', // Trigger a little BEFORE entering viewport
@@ -39,10 +46,10 @@
   var gateTimer = null;
   var generation = 0;
   var stats = {
-    version: '53', status: 'booting', eligible: 0, observed: 0,
+    version: '54', status: 'booting', eligible: 0, observed: 0,
     revealed: 0, finished: 0, excluded: 0, reducedMotion: false,
     pageLoads: 0, loaderWaitMs: 0,
-    leftSlides: 0, rightSlides: 0, liftSlides: 0
+    leftSlides: 0, rightSlides: 0, liftSlides: 0, mobileMode: false
   };
 
   function excluded(el) {
@@ -75,18 +82,24 @@
   function motionFor(el) {
     // Match the actual Butterfly post-ui.pug structure:
     // .recent-post-item.ds-article-card > .recent-post-content.left/right
+    // On phones, use smaller movements to avoid excessive horizontal motion.
+    var narrow = stats.mobileMode;
     var article = el.matches('.ds-article-card');
     if (article) {
+      var x = narrow ? MOTION.mobileArticleX : MOTION.articleX;
+      var y = narrow ? MOTION.mobileArticleY : MOTION.articleY;
+      var duration = narrow ? MOTION.mobileArticleDuration : MOTION.articleDuration;
       if (el.querySelector('.recent-post-content.right')) {
-        return { direction: 'right', translate: MOTION.articleX + 'px ' + MOTION.articleY + 'px',
-          duration: MOTION.articleDuration };
+        return { direction: 'right', translate: x + 'px ' + y + 'px', duration: duration };
       }
-      return { direction: 'left', translate: '-' + MOTION.articleX + 'px ' + MOTION.articleY + 'px',
-        duration: MOTION.articleDuration };
+      return { direction: 'left', translate: '-' + x + 'px ' + y + 'px', duration: duration };
     }
     var sidebar = Boolean(el.closest('#aside-content'));
-    return { direction: 'up', translate: '0 ' + (sidebar ? MOTION.sidebarY : MOTION.otherY) + 'px',
-      duration: sidebar ? MOTION.sidebarDuration : MOTION.otherDuration };
+    var lift = sidebar ? (narrow ? MOTION.mobileSidebarY : MOTION.sidebarY)
+      : (narrow ? MOTION.mobileOtherY : MOTION.otherY);
+    var duration2 = sidebar ? (narrow ? MOTION.mobileSidebarDuration : MOTION.sidebarDuration)
+      : (narrow ? MOTION.mobileOtherDuration : MOTION.otherDuration);
+    return { direction: 'up', translate: '0 ' + lift + 'px', duration: duration2 };
   }
   function reveal(el, batchNumber, expectedGeneration) {
     if (!queued.has(el)) return;
@@ -147,6 +160,8 @@
     stats.pageLoads++;
     stats.eligible = stats.observed = stats.revealed = stats.finished = stats.excluded = 0;
     stats.leftSlides = stats.rightSlides = stats.liftSlides = 0;
+    stats.mobileMode = Boolean(window.matchMedia &&
+      window.matchMedia('(max-width: 768px)').matches);
     stats.reducedMotion = Boolean(window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var g = generation;
@@ -172,7 +187,7 @@
   function showAll() { stop(); stats.status = 'stopped'; }
 
   window.DSCardReveal = {
-    version: '53', stats: stats, init: init, reset: init, showAll: showAll,
+    version: '54', stats: stats, init: init, reset: init, showAll: showAll,
     selectors: SELECTORS.slice(), motion: Object.assign({}, MOTION)
   };
   if (document.readyState === 'loading') {
