@@ -1396,7 +1396,7 @@ input::placeholder {
   z-index: -999;
   width: 100%;
   height: 100%;
-  background: url(https://images2.alphacoders.com/647/647749.png);
+  background: url(https://i.pinimg.com/736x/af/c7/32/afc7321dc4b02c064bbb47d60a536ba9.jpg);
   background-attachment: local;
   background-position: center;
   background-size: cover;
@@ -3034,6 +3034,105 @@ figure.highlight pre .javascript .function {
   }
   .recent-post-item:hover .recent-post-cover {
     filter: blur(2px);
+  }
+}
+#web_bg {
+  background-image: url("https://i.pinimg.com/736x/af/c7/32/afc7321dc4b02c064bbb47d60a536ba9.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-color: #101820 !important;
+}
+#page-header.full_page {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+#recent-posts > .recent-post-item.ds-article-card {
+  --recent-post-bgcolor: rgba(246,251,254,0.68);
+  --article-content-bgcolor: rgba(234,246,251,0.21);
+  background: var(--recent-post-bgcolor) !important;
+  border-color: rgba(114,211,234,0.75);
+  -webkit-box-shadow: 0 6px 19px rgba(9,42,64,0.17), 0 0 10px rgba(21,180,216,0.12);
+  box-shadow: 0 6px 19px rgba(9,42,64,0.17), 0 0 10px rgba(21,180,216,0.12);
+}
+#recent-posts > .recent-post-item.ds-article-card > .recent-post-content {
+  background: transparent !important;
+}
+#recent-posts > .recent-post-item.ds-article-card > .recent-post-content > .recent-post-info {
+  background: transparent !important;
+  -webkit-box-shadow: inset 0 0 12px rgba(35,126,161,0.06);
+  box-shadow: inset 0 0 12px rgba(35,126,161,0.06);
+  border-top-color: rgba(100,196,219,0.42);
+}
+#recent-posts > .recent-post-item.ds-article-card > .recent-post-content > .article-content {
+  background: var(--article-content-bgcolor) !important;
+  text-shadow: none;
+  -webkit-box-shadow: inset 0 0 10px rgba(8,45,66,0.09);
+  box-shadow: inset 0 0 10px rgba(8,45,66,0.09);
+}
+#recent-posts > .recent-post-item.ds-article-card > .recent-post-content > .article-content .article-content-text {
+  color: #193445;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.7);
+}
+#recent-posts > .recent-post-item.ds-article-card .article-title {
+  color: #193445;
+}
+#recent-posts > .recent-post-item.ds-article-card .article-title .article-title-link {
+  color: inherit;
+}
+#recent-posts > .recent-post-item.ds-article-card .article-title .article-title-link:hover {
+  color: #008da8;
+}
+#recent-posts > .recent-post-item.ds-article-card .recent-post-meta {
+  color: #435c6a;
+}
+#recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap {
+  color: #435c6a;
+}
+#recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap time {
+  color: #435c6a;
+}
+#recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap a {
+  color: #376173;
+}
+#recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap a:hover {
+  color: #008da8;
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card {
+  --recent-post-bgcolor: rgba(12,25,39,0.77);
+  --article-content-bgcolor: rgba(8,29,44,0.28);
+  border-color: rgba(85,182,212,0.55);
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card .article-title {
+  color: #e9f8fc;
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card .article-title .article-title-link {
+  color: inherit;
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card > .recent-post-content > .article-content .article-content-text {
+  color: #e9f8fc;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.52);
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card .recent-post-meta {
+  color: #b4d0dd;
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap {
+  color: #b4d0dd;
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap time {
+  color: #b4d0dd;
+}
+[data-theme="dark"] #recent-posts > .recent-post-item.ds-article-card .recent-post-meta .article-meta-wrap a {
+  color: #b4d0dd;
+}
+@media screen and (max-width: 600px) {
+  #recent-posts > .recent-post-item.ds-article-card > .recent-post-content > .article-content {
+    background: rgba(11,26,39,0.72) !important;
+  }
+  #recent-posts > .recent-post-item.ds-article-card > .recent-post-content > .article-content .article-content-text {
+    color: #f3fbff !important;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.6);
   }
 }
 @-moz-keyframes scanMoving {

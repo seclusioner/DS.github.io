@@ -1,0 +1,64 @@
+<link rel="stylesheet" class="aplayer-secondary-style-marker" href="\DS.github.io\assets\css\APlayer.min.css"><script src="\DS.github.io\assets\js\APlayer.min.js" class="aplayer-secondary-script-marker"></script>/* Lesson 52: scroll-triggered UI card reveal ONLY.
+   Keep source/css/ds-article-glass.css from Lesson 51: colors and font remain unchanged.
+   If JS doesn't load, every card stays visible.  No global layout/Swiper selectors.
+*/
+:root {
+  --ds-motion-duration: 700ms;
+  --ds-motion-easing: cubic-bezier(.18,.75,.25,1);
+}
+
+/* Only cards explicitly marked by the working JS can be temporarily hidden. */
+#recent-posts > .recent-post-item.ds-article-card.ds-motion-pending:not(.ads-wrap),
+#aside-content .card-widget.ds-motion-pending,
+#pagination.ds-motion-pending,
+#page .flink-list-item.ds-motion-pending,
+#page .gallery-group.ds-motion-pending,
+#page .gallery-card.ds-motion-pending,
+#archive .article-sort-item.ds-motion-pending,
+#category .article-sort-item.ds-motion-pending,
+#tag .article-sort-item.ds-motion-pending {
+  opacity: 0 !important;
+  translate: 0 26px;
+}
+
+#recent-posts > .recent-post-item.ds-article-card.ds-motion-running:not(.ads-wrap),
+#aside-content .card-widget.ds-motion-running,
+#pagination.ds-motion-running,
+#page .flink-list-item.ds-motion-running,
+#page .gallery-group.ds-motion-running,
+#page .gallery-card.ds-motion-running,
+#archive .article-sort-item.ds-motion-running,
+#category .article-sort-item.ds-motion-running,
+#tag .article-sort-item.ds-motion-running {
+  animation: ds-card-motion-rise var(--ds-motion-duration) var(--ds-motion-easing) both;
+  animation-delay: var(--ds-motion-delay, 0ms);
+}
+
+@keyframes ds-card-motion-rise {
+  from { opacity: 0; translate: 0 26px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* On smaller screens use subtler movement to avoid conflicting with
+   Butterfly's existing card shutter/cover visual changes. */
+@media (max-width: 600px) {
+  @keyframes ds-card-motion-rise {
+    from { opacity: 0; translate: 0 12px; }
+    to   { opacity: 1; translate: 0 0; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #recent-posts > .recent-post-item.ds-article-card.ds-motion-pending:not(.ads-wrap),
+  #aside-content .card-widget.ds-motion-pending,
+  #pagination.ds-motion-pending,
+  #page .flink-list-item.ds-motion-pending,
+  #page .gallery-group.ds-motion-pending,
+  #page .gallery-card.ds-motion-pending,
+  #archive .article-sort-item.ds-motion-pending,
+  #category .article-sort-item.ds-motion-pending,
+  #tag .article-sort-item.ds-motion-pending {
+    opacity: 1 !important;
+    translate: none;
+  }
+  .ds-motion-running { animation: none !important; }
+}
